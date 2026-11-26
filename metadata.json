@@ -1,0 +1,6 @@
+{
+  "name": "ScienceMap AI — Red de Planetarios, Observatorios y Divulgación Científica",
+  "description": "Plataforma full-stack interactiva para gestionar y explorar planetarios, observatorios y centros científicos con Supabase, Google Maps, Gemini AI, calculador de expediciones y NASA APOD.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

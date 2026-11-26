@@ -1,0 +1,437 @@
+[
+  {
+    "id": "center-galileo-ba",
+    "name": "Planetario Galileo Galilei",
+    "institutionType": "Planetario",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "address": "Av. Sarmiento s/n, Parque Tres de Febrero, Palermo, C1425 CABA, Argentina",
+    "contact": "+54 11 4771-6629 · planetario@buenosaires.gob.ar · planetario.buenosaires.gob.ar",
+    "latitude": -34.5697,
+    "longitude": -58.4116,
+    "activityType": "Proyección Fulldome",
+    "cost": 5,
+    "currency": "USD",
+    "description": "Centro icónico de divulgación astronómica equipado con cúpula semiesférica de 20 metros, sistema de proyección inmersiva 8K, museo interactivo de meteoritos metálicos y jornadas de observación nocturna con telescopios reflectores.",
+    "imageUrl": "/src/assets/images/planetarium_projection_dome_1795698798804.jpg",
+    "altitudeMeters": 25,
+    "bortleClass": 8,
+    "activities": [
+      {
+        "id": "act-1",
+        "title": "Domo Inmersivo 8K: Colisiones Cósmicas y Evolución Estelar",
+        "category": "Proyección Fulldome",
+        "durationMinutes": 50,
+        "minAge": 5,
+        "requiresReservation": true
+      },
+      {
+        "id": "act-2",
+        "title": "Observación Nocturna con Telescopios en la Explanada",
+        "category": "Observación Astronómica",
+        "durationMinutes": 90,
+        "minAge": 6,
+        "requiresReservation": false
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Martes a Viernes",
+        "hours": "10:00 – 18:00",
+        "notes": "Funciones escolares y público general cada 90 min"
+      },
+      {
+        "days": "Sábados y Domingos",
+        "hours": "11:00 – 21:30",
+        "notes": "Observación por telescopios desde las 19:30 (sujeto a cielo despejado)"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Entrada General Domo 8K",
+        "category": "general",
+        "price": 5,
+        "description": "Incluye función inmersiva y recorrido por el museo astrofísico"
+      },
+      {
+        "label": "Estudiantes y Docentes",
+        "category": "student",
+        "price": 2.5,
+        "description": "Con credencial estudiantil vigente"
+      },
+      {
+        "label": "Menores de 6 años y Adultos Mayores",
+        "category": "senior",
+        "price": 0,
+        "description": "Acceso sin cargo con reserva previa"
+      }
+    ],
+    "services": [
+      "Domo Inmersivo 8K",
+      "Telescopios Reflectores",
+      "Colección de Meteoritos",
+      "Acceso PMR y Aro Magnético",
+      "Guía Astronómico",
+      "Tienda Científica"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "center-paranal-eso",
+    "name": "Observatorio Paranal — ESO Very Large Telescope (VLT)",
+    "institutionType": "Observatorio",
+    "city": "Taltal, Antofagasta",
+    "country": "Chile",
+    "address": "Cerro Paranal, Desierto de Atacama, Km 120 Ruta B-710, Antofagasta, Chile",
+    "contact": "+56 2 2463 3000 · visitas-paranal@eso.org · eso.org/public/chile",
+    "latitude": -24.6272,
+    "longitude": -70.4042,
+    "activityType": "Observación Astronómica",
+    "cost": 0,
+    "currency": "USD",
+    "description": "El observatorio óptico e infrarrojo más avanzado del hemisferio sur, operado por el Observatorio Europeo Austral (ESO) a 2.635 m s. n. m. Alberga cuatro Telescopios Principales de 8,2 m de diámetro e interferometría VLTI bajo uno de los cielos más oscuros del planeta.",
+    "imageUrl": "/src/assets/images/observatory_dome_night_1795698799782.jpg",
+    "altitudeMeters": 2635,
+    "bortleClass": 1,
+    "activities": [
+      {
+        "id": "act-3",
+        "title": "Recorrido Científico por las Cúpulas del Very Large Telescope (UT1–UT4)",
+        "category": "Observación Astronómica",
+        "durationMinutes": 150,
+        "minAge": 10,
+        "requiresReservation": true
+      },
+      {
+        "id": "act-4",
+        "title": "Charla de Astrofísica Observacional y Residencia ESO",
+        "category": "Astrofísica & Museo",
+        "durationMinutes": 60,
+        "minAge": 10,
+        "requiresReservation": true
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Sábados",
+        "hours": "09:30 – 13:30 / 13:30 – 17:00",
+        "notes": "Visitas públicas gratuitas únicamente con inscripción previa en portal ESO"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Visita Científica Guiada ESO",
+        "category": "general",
+        "price": 0,
+        "description": "Entrada 100% gratuita con registro obligatorio anticipado"
+      },
+      {
+        "label": "Estudiantes e Investigadores",
+        "category": "student",
+        "price": 0,
+        "description": "Entrada gratuita con inscripción"
+      }
+    ],
+    "services": [
+      "Telescopios de 8.2m (VLT)",
+      "Interferómetro VLTI",
+      "Centro de Visitantes",
+      "Estacionamiento en Base",
+      "Guía Astrofísico Oficial"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "center-alma-chajnantor",
+    "name": "Observatorio Radioastronómico ALMA — Centro de Operaciones",
+    "institutionType": "Radiotelescopio",
+    "city": "San Pedro de Atacama",
+    "country": "Chile",
+    "address": "Camino a Paso Jama Km 50, Llano de Chajnantor / OSF, Región de Antofagasta, Chile",
+    "contact": "+56 2 2467 6100 · alma-visits@alma.cl · almaobservatory.org",
+    "latitude": -23.029,
+    "longitude": -67.755,
+    "activityType": "Radioastronomía",
+    "cost": 0,
+    "currency": "USD",
+    "description": "El mayor proyecto radioastronómico terrestre del mundo, compuesto por 66 antenas parabólicas de alta precisión que operan en longitudes de onda milimétricas y submilimétricas para estudiar la formación de galaxias, protoestrellas y discos protoplanetarios.",
+    "imageUrl": "/src/assets/images/radio_telescope_array_1795698798551.jpg",
+    "altitudeMeters": 2900,
+    "bortleClass": 1,
+    "activities": [
+      {
+        "id": "act-5",
+        "title": "Inspección de Sala de Control de Correlación y Antenas OSF",
+        "category": "Radioastronomía",
+        "durationMinutes": 120,
+        "minAge": 12,
+        "requiresReservation": true
+      },
+      {
+        "id": "act-6",
+        "title": "Demostración de Transporte de Antenas (Otto y Lore)",
+        "category": "Divulgación & Talleres",
+        "durationMinutes": 45,
+        "minAge": 8,
+        "requiresReservation": true
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Sábados y Domingos",
+        "hours": "08:45 – 13:30",
+        "notes": "Bus oficial sale desde San Pedro de Atacama (visita a campamento base OSF 2.900m)"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Pase Público OSF ALMA",
+        "category": "general",
+        "price": 0,
+        "description": "Gratuito con reserva previa (incluye traslado desde San Pedro de Atacama)"
+      },
+      {
+        "label": "Estudiantes Universitarios",
+        "category": "student",
+        "price": 0,
+        "description": "Gratuito con reserva previa"
+      }
+    ],
+    "services": [
+      "Arreglo de 66 Antenas Parabólicas",
+      "Sala de Control Interferométrico",
+      "Transporte Oficial desde San Pedro",
+      "Protocolo de Seguridad en Altura",
+      "Guía Bilingüe ES/EN"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "center-erro-cdmx",
+    "name": "Planetario Luis Enrique Erro — IPN",
+    "institutionType": "Planetario",
+    "city": "Ciudad de México",
+    "country": "México",
+    "address": "Av. Wilfrido Massieu s/n, Unidad Profesional Adolfo López Mateos, Zacatenco, Gustavo A. Madero, 07738 CDMX, México",
+    "contact": "+52 55 5729 6000 ext. 53917 · planetario@ipn.mx · ipn.mx/ddicyt/planetario",
+    "latitude": 19.4969,
+    "longitude": -99.1394,
+    "activityType": "Divulgación & Talleres",
+    "cost": 3.5,
+    "currency": "USD",
+    "description": "Primer planetario abierto en México y referente latinoamericano del Instituto Politécnico Nacional. Cuenta con domo de inmersión digital Digistar, edificio Constelaciones con talleres de óptica, cohetería experimental y telescopio solar H-alfa.",
+    "imageUrl": "/src/assets/images/planetarium_projection_dome_1795698798804.jpg",
+    "altitudeMeters": 2240,
+    "bortleClass": 9,
+    "activities": [
+      {
+        "id": "act-7",
+        "title": "Taller Experimental de Espectroscopía y Óptica Astronómica",
+        "category": "Divulgación & Talleres",
+        "durationMinutes": 60,
+        "minAge": 7,
+        "requiresReservation": false
+      },
+      {
+        "id": "act-8",
+        "title": "Proyección Fulldome Digistar: Arqueoastronomía Mesoamericana",
+        "category": "Proyección Fulldome",
+        "durationMinutes": 45,
+        "minAge": 4,
+        "requiresReservation": false
+      },
+      {
+        "id": "act-9",
+        "title": "Observación Solar con Filtro H-Alfa",
+        "category": "Observación Astronómica",
+        "durationMinutes": 40,
+        "minAge": 6,
+        "requiresReservation": false
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Martes a Viernes",
+        "hours": "10:00 – 17:00",
+        "notes": "Funciones cada hora y talleres continuos en Edificio Constelaciones"
+      },
+      {
+        "days": "Sábados y Domingos",
+        "hours": "10:00 – 18:00",
+        "notes": "Observación solar entre 11:30 y 14:30 con cielo despejado"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Entrada General Domo Digital",
+        "category": "general",
+        "price": 3.5,
+        "description": "Acceso a una proyección de domo y sala de astronomía"
+      },
+      {
+        "label": "Estudiantes, Docentes e INAPAM",
+        "category": "student",
+        "price": 2,
+        "description": "Tarifa preferencial presentando credencial"
+      },
+      {
+        "label": "Talleres Edificio Constelaciones",
+        "category": "child",
+        "price": 1.5,
+        "description": "Acceso a laboratorios de divulgación científica"
+      }
+    ],
+    "services": [
+      "Domo Digital Digistar",
+      "Telescopio Solar H-Alfa",
+      "Laboratorios de Talleres",
+      "Acceso PMR",
+      "Estacionamiento Universitario",
+      "Librería Científica IPN"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "center-bogota-idartes",
+    "name": "Planetario de Bogotá — Centro Cultural y Científico",
+    "institutionType": "Centro de Divulgación",
+    "city": "Bogotá",
+    "country": "Colombia",
+    "address": "Calle 26B # 5-93, Parque de la Independencia, Santa Fe, Bogotá D.C., Colombia",
+    "contact": "+57 601 379 5750 · contactenos@idartes.gov.co · planetariodebogota.gov.co",
+    "latitude": 4.6122,
+    "longitude": -74.0687,
+    "activityType": "Astrofísica & Museo",
+    "cost": 6,
+    "currency": "USD",
+    "description": "Equipamiento científico y cultural de Bogotá con un domo de 23 metros de diámetro, Museo del Espacio con cinco salas interactivas dedicadas a la cosmología, astroteca especializada y terraza de observación astronómica con telescopios catadióptricos.",
+    "imageUrl": "/src/assets/images/planetarium_projection_dome_1795698798804.jpg",
+    "altitudeMeters": 2640,
+    "bortleClass": 8,
+    "activities": [
+      {
+        "id": "act-10",
+        "title": "Recorrido Guiado por el Museo del Espacio (5 Salas de Astrofísica)",
+        "category": "Astrofísica & Museo",
+        "durationMinutes": 90,
+        "minAge": 6,
+        "requiresReservation": false
+      },
+      {
+        "id": "act-11",
+        "title": "Noches de Observación en Terraza con Telescopios Catadióptricos",
+        "category": "Observación Astronómica",
+        "durationMinutes": 80,
+        "minAge": 7,
+        "requiresReservation": true
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Martes a Domingo y Festivos",
+        "hours": "09:00 – 20:00",
+        "notes": "Último ingreso al Museo del Espacio a las 18:30"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Combo Domo + Museo del Espacio",
+        "category": "general",
+        "price": 6,
+        "description": "Acceso completo a proyección fulldome y salas interactivas"
+      },
+      {
+        "label": "Estudiantes y Menores de 18 años",
+        "category": "student",
+        "price": 4,
+        "description": "Descuento presentando carné estudiantil"
+      },
+      {
+        "label": "Adultos Mayores de 60 años",
+        "category": "senior",
+        "price": 3,
+        "description": "Tarifa reducida institucional"
+      }
+    ],
+    "services": [
+      "Domo de 23 Metros",
+      "Museo del Espacio (5 Salas)",
+      "Astroteca y Biblioteca Científica",
+      "Terraza de Observación",
+      "Cafetería y Auditorio",
+      "Acceso PMR"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "center-roque-iac",
+    "name": "Observatorio del Roque de los Muchachos — IAC / GTC",
+    "institutionType": "Observatorio",
+    "city": "Garafía, La Palma",
+    "country": "España",
+    "address": "Cumbre del Roque de los Muchachos, LP-4 Km 36, 38780 Garafía, Santa Cruz de Tenerife, España",
+    "contact": "+34 922 40 55 00 · visitasorm@iac.es · iac.es/es/observatorios-de-canarias",
+    "latitude": 28.7606,
+    "longitude": -17.8816,
+    "activityType": "Observación Astronómica",
+    "cost": 12,
+    "currency": "USD",
+    "description": "Sede del Gran Telescopio Canarias (GTC), el mayor telescopio óptico-infrarrojo con espejo segmentado de 10,4 metros del mundo, además de los telescopios Cherenkov MAGIC y CTA de astrofísica de altas energías a 2.396 m s. n. m.",
+    "imageUrl": "/src/assets/images/observatory_dome_night_1795698799782.jpg",
+    "altitudeMeters": 2396,
+    "bortleClass": 1,
+    "activities": [
+      {
+        "id": "act-12",
+        "title": "Visita Interior al Gran Telescopio Canarias (GTC 10.4m) y Telescopios MAGIC",
+        "category": "Observación Astronómica",
+        "durationMinutes": 120,
+        "minAge": 10,
+        "requiresReservation": true
+      },
+      {
+        "id": "act-13",
+        "title": "Centro de Visitantes del Roque de los Muchachos: Exposición de Astrofísica",
+        "category": "Astrofísica & Museo",
+        "durationMinutes": 75,
+        "minAge": 5,
+        "requiresReservation": false
+      }
+    ],
+    "schedules": [
+      {
+        "days": "Lunes a Domingo",
+        "hours": "10:00 – 17:30",
+        "notes": "Centro de Visitantes abierto todos los días; visitas a cúpula GTC con reserva"
+      }
+    ],
+    "tickets": [
+      {
+        "label": "Entrada General Centro + Visita Cúpula GTC",
+        "category": "general",
+        "price": 12,
+        "description": "Incluye acceso a salas expositivas y tour guiado al telescopio"
+      },
+      {
+        "label": "Estudiantes, Residentes y Menores",
+        "category": "student",
+        "price": 6,
+        "description": "Tarifa reducida acreditada"
+      },
+      {
+        "label": "Adultos Mayores (+65)",
+        "category": "senior",
+        "price": 7,
+        "description": "Tarifa bonificada senior"
+      }
+    ],
+    "services": [
+      "Gran Telescopio Canarias (10.4m)",
+      "Telescopios Cherenkov MAGIC",
+      "Centro de Visitantes IAC",
+      "Mirador Astronómico Protegido",
+      "Estacionamiento de Alta Montaña"
+    ],
+    "updatedAt": "2026-11-26T04:00:00.000Z"
+  }
+]
