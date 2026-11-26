@@ -57,15 +57,7 @@ const INSTITUTION_FILTER_OPTIONS: Array<{
 ];
 
 export default function App() {
-  // 1. Estado de Cuota de Google Maps Platform (Tier 1 & Tier 2 Defense)
-  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
-  const [googleMapsApiKey, setGoogleMapsApiKey] = useState<string>(
-    import.meta.env.VITE_GOOGLE_MAPS_API_KEY ||
-      (typeof process !== 'undefined' && process.env?.GOOGLE_MAPS_PLATFORM_KEY) ||
-      ''
-  );
-
-  // 2. Estado del Catálogo de Centros Científicos (CRUD)
+  // 1. Estado del Catálogo de Centros Científicos (CRUD)
   const [centers, setCenters] = useState<ScienceCenter[]>(INITIAL_SCIENCE_CENTERS);
   const [loadingCenters, setLoadingCenters] = useState<boolean>(true);
   const [catalogError, setCatalogError] = useState<string | null>(null);
@@ -103,15 +95,7 @@ export default function App() {
     null
   );
 
-  // Listener de cuota Google Maps Platform
-  useEffect(() => {
-    const handleQuotaExceeded = () => setGmpQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-    return () =>
-      window.removeEventListener('gmp-quota-exceeded', handleQuotaExceeded);
-  }, []);
-
-  // Cargar configuración pública y catálogo desde el servidor
+  // Cargar catálogo desde el servidor
   const fetchCenters = useCallback(async () => {
     setLoadingCenters(true);
     setCatalogError(null);
@@ -135,20 +119,6 @@ export default function App() {
       );
     } finally {
       setLoadingCenters(false);
-    }
-  }, []);
-
-  const fetchPublicConfig = useCallback(async () => {
-    try {
-      const res = await fetch('/api/config');
-      if (res.ok) {
-        const cfg = (await res.json()) as { googleMapsApiKey?: string };
-        if (cfg.googleMapsApiKey) {
-          setGoogleMapsApiKey(cfg.googleMapsApiKey);
-        }
-      }
-    } catch {
-      // Usa la variable compilada por Vite si /api/config no responde
     }
   }, []);
 
@@ -193,7 +163,6 @@ export default function App() {
   );
 
   useEffect(() => {
-    fetchPublicConfig();
     fetchCenters();
     fetchApod('');
   }, []);
@@ -291,24 +260,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col">
-      {/* Banner obligatorio de defensa de cuota de Google Maps Platform (Case A) */}
-      {gmpQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
-
       {/* Top Bar Contract: Estricto contrato de 1 fila y 3 zonas separadas por gap-8 */}
       <header className="flex items-center justify-between gap-8 px-6 py-4 border-b border-slate-800/90 bg-[#0B0F17]/95 sticky top-0 z-40">
         {/* Zona 1: Un único elemento de texto de marca */}
@@ -390,7 +341,7 @@ export default function App() {
               Exploración Geoespacial, Catálogo Científico y Asistencia Astrofísica
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
-              Gestiona establecimientos astronómicos, actividades, horarios, entradas y servicios con persistencia en servidor, mapa interactivo de Google Maps, calculador de expediciones y conexión en tiempo real con Gemini AI y NASA APOD.
+              Gestiona establecimientos astronómicos, actividades, horarios, entradas y servicios con persistencia en servidor, mapa interactivo OpenStreetMap con Leaflet, calculador de expediciones y conexión en tiempo real con Gemini AI y NASA APOD.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
@@ -479,7 +430,7 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-mono text-cyan-400">
-                  01. CATÁLOGO ADMINISTRABLE Y CARTOGRAFÍA GOOGLE MAPS
+                  01. CATÁLOGO ADMINISTRABLE Y CARTOGRAFÍA OPENSTREETMAP
                 </div>
                 <h2 className="text-lg font-bold text-white mt-0.5">
                   Explorador de Planetarios, Observatorios y Centros Científicos
@@ -646,7 +597,6 @@ export default function App() {
             {/* Columna Izquierda: Mapa Interactivo + Tarjetas del Catálogo (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
               <InteractiveMapPanel
-                apiKey={googleMapsApiKey}
                 centers={filteredCenters}
                 selectedCenter={selectedCenter}
                 onSelectCenter={(center) => setSelectedCenterId(center.id)}
@@ -876,7 +826,7 @@ export default function App() {
             <span className="font-semibold text-slate-200">ScienceMap AI</span>
             <span aria-hidden="true"> · </span>
             <span>
-              Catálogo Científico con Supabase, Google Maps Platform, Gemini API y NASA APOD
+              Catálogo Científico con Supabase, Leaflet &amp; OpenStreetMap, Gemini API y NASA APOD
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -888,12 +838,12 @@ export default function App() {
               Esquema SQL Supabase y Guía Render
             </button>
             <a
-              href="https://cloud.google.com/maps-platform/terms?utm_campaign=gmp_mcp_codeassist_v1_aistudio"
+              href="https://www.openstreetmap.org/copyright"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-slate-200 underline"
             >
-              Google Maps Platform Terms
+              © OpenStreetMap contributors
             </a>
           </div>
         </div>

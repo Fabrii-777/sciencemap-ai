@@ -1,20 +1,20 @@
 # ScienceMap AI — Red de Planetarios, Observatorios y Centros de Divulgación Científica
 
-Plataforma web full-stack dinámica y responsive para gestionar y explorar planetarios, observatorios y centros científicos con persistencia en **Supabase (PostgreSQL + RLS)**, cartografía interactiva con **Google Maps Platform**, asistente conversacional contextualizado con **Gemini API**, calculador de expediciones y presupuesto, y conexión desde servidor con **NASA APOD API**.
+Plataforma web full-stack dinámica y responsive para gestionar y explorar planetarios, observatorios y centros científicos con persistencia en **Supabase (PostgreSQL + RLS)**, cartografía interactiva con **Leaflet + OpenStreetMap** (sin necesidad de API key ni facturación), asistente conversacional contextualizado con **Gemini API**, calculador de expediciones y presupuesto, y conexión desde servidor con **NASA APOD API**.
 
 ---
 
 ## 1. Arquitectura del Sistema
 
 ```
-[ Cliente React 19 + Tailwind CSS v4 + @vis.gl/react-google-maps ]
+[ Cliente React 19 + Tailwind CSS v4 + Leaflet (OpenStreetMap) ]
          │
          │ (Peticiones HTTP JSON a rutas /api/*)
          ▼
 [ Servidor Backend Express (server.ts) — Puerto 3000 ]
    ├── /api/centers (GET, POST, PUT, DELETE) ──► Supabase PostgreSQL (con SUPABASE_SERVICE_ROLE_KEY)
    ├── /api/apod (GET)                       ──► NASA APOD API (con NASA_API_KEY protegida en servidor)
-   └── /api/assistant/chat (POST)            ──► Google Gemini API (@google/genai, gemini-4-hydrogen)
+   └── /api/assistant/chat (POST)            ──► Google Gemini API (@google/genai)
                                                  con inyección de contexto vivo (Catálogo + NASA APOD)
 ```
 
@@ -31,9 +31,9 @@ sciencemap-ai/
 ├── supabase/
 │   └── schema.sql               # Esquema SQL para Supabase con tablas, índices y políticas RLS
 └── src/
-    ├── main.tsx                 # Punto de entrada React + listener de cuota Google Maps
+    ├── main.tsx                 # Punto de entrada React
     ├── App.tsx                  # Vista principal, filtros combinables y coordinación de módulos
-    ├── index.css                # Estilos globales Tailwind CSS v4 y tipografía científica
+    ├── index.css                # Estilos globales Tailwind CSS v4, Leaflet y tipografía científica
     ├── types/
     │   └── science.ts           # Interfaces TypeScript del dominio científico
     ├── data/
@@ -42,7 +42,7 @@ sciencemap-ai/
     │   ├── catalogLogic.ts      # Lógica pura: filtros combinables, validación, Haversine, presupuesto
     │   └── catalogLogic.test.ts # Pruebas unitarias ejecutables con node:test
     └── components/
-        ├── InteractiveMapPanel.tsx   # Mapa Google Maps con AdvancedMarker e InfoWindow
+        ├── InteractiveMapPanel.tsx   # Mapa Leaflet + OpenStreetMap con marcadores y tarjeta de detalle
         ├── CenterDetailDrawer.tsx    # Panel de inspección detallada y acciones CRUD
         ├── CenterFormModal.tsx       # Modal de creación y edición con validación
         ├── ExpeditionPlanner.tsx     # Calculador de presupuesto, ruta geodésica y horarios
@@ -62,7 +62,6 @@ GEMINI_API_KEY="TU_GEMINI_API_KEY"
 SUPABASE_URL="https://tu-proyecto.supabase.co"
 SUPABASE_SERVICE_ROLE_KEY="tu_service_role_key_secreta"
 NASA_API_KEY="DEMO_KEY"
-VITE_GOOGLE_MAPS_API_KEY="TU_GOOGLE_MAPS_API_KEY"
 PORT="3000"
 ```
 

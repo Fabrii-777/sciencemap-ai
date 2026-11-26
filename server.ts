@@ -622,7 +622,7 @@ ${catalogContext}
         : message.trim();
 
       const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-2.5-flash',
         contents: fullPrompt,
         config: {
           systemInstruction,

@@ -102,9 +102,9 @@ const FOLDER_STRUCTURE = `sciencemap-ai/
 ├── supabase/
 │   └── schema.sql               # Esquema PostgreSQL, índices y políticas RLS
 └── src/
-    ├── main.tsx                 # Punto de entrada React + defensa de cuota Google Maps
+    ├── main.tsx                 # Punto de entrada React
     ├── App.tsx                  # Orquestador principal, filtros combinables y vistas
-    ├── index.css                # Sistema de diseño espacial (Tailwind v4)
+    ├── index.css                # Sistema de diseño espacial (Tailwind v4 + Leaflet CSS)
     ├── types/
     │   └── science.ts           # Contratos TypeScript de centros, APOD, chat y planificador
     ├── data/
@@ -113,7 +113,7 @@ const FOLDER_STRUCTURE = `sciencemap-ai/
     │   ├── catalogLogic.ts      # Lógica pura: filtros, validación, Haversine y presupuesto
     │   └── catalogLogic.test.ts # Suite de pruebas unitarias (node:test)
     └── components/
-        ├── InteractiveMapPanel.tsx   # Google Maps (@vis.gl/react-google-maps) + InfoWindow
+        ├── InteractiveMapPanel.tsx   # Mapa Leaflet + OpenStreetMap sin API key
         ├── CenterDetailDrawer.tsx    # Ficha técnica e inspección con acciones CRUD
         ├── CenterFormModal.tsx       # Modal accesible para Crear/Editar centros
         ├── ExpeditionPlanner.tsx     # Módulo dinámico de presupuesto, ruta y horarios
@@ -170,10 +170,10 @@ export const ArchitectureDocsModal: React.FC<ArchitectureDocsModalProps> = ({
             <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
               <div className="font-mono text-cyan-400 flex items-center gap-1.5 font-semibold">
                 <Code2 className="w-4 h-4" />
-                <span>1. Frontend React 19 + Maps</span>
+                <span>1. Frontend React 19 + Leaflet</span>
               </div>
               <p className="text-slate-400 leading-relaxed">
-                SPA modular con Tailwind CSS v4 y <code className="text-slate-200">@vis.gl/react-google-maps</code>. Nunca almacena ni expone claves secretas de Supabase, Gemini ni NASA.
+                SPA modular con Tailwind CSS v4 y <code className="text-slate-200">Leaflet + OpenStreetMap</code> (sin API key ni facturación). Nunca almacena ni expone claves secretas de Supabase, Gemini ni NASA.
               </p>
             </div>
 
@@ -259,7 +259,7 @@ export const ArchitectureDocsModal: React.FC<ArchitectureDocsModalProps> = ({
                 </ul>
               </li>
               <li>
-                <strong>Variables de Entorno en Render:</strong> En la pestaña <em>Environment</em> de Render, configura <code className="text-cyan-300">GEMINI_API_KEY</code>, <code className="text-cyan-300">SUPABASE_URL</code>, <code className="text-cyan-300">SUPABASE_SERVICE_ROLE_KEY</code>, <code className="text-cyan-300">NASA_API_KEY</code> y <code className="text-cyan-300">VITE_GOOGLE_MAPS_API_KEY</code>.
+                <strong>Variables de Entorno en Render:</strong> En la pestaña <em>Environment</em> de Render, configura <code className="text-cyan-300">GEMINI_API_KEY</code>, <code className="text-cyan-300">SUPABASE_URL</code>, <code className="text-cyan-300">SUPABASE_SERVICE_ROLE_KEY</code> y <code className="text-cyan-300">NASA_API_KEY</code>.
               </li>
             </ol>
           </div>
