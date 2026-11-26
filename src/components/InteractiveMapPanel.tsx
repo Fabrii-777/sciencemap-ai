@@ -61,7 +61,7 @@ export const InteractiveMapPanel: React.FC<InteractiveMapPanelProps> = ({
   const [tileLayerMode, setTileLayerMode] = useState<'dark' | 'standard'>('dark');
   const tileLayerRef = useRef<L.TileLayer | null>(null);
 
-  // Inicializar mapa Leaflet con OpenStreetMap
+  // Inicializar mapa Leaflet con OpenStreetMap oficial (sin dependencia de CartoCDN ni API keys)
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
@@ -77,18 +77,17 @@ export const InteractiveMapPanel: React.FC<InteractiveMapPanelProps> = ({
       scrollWheelZoom: true,
     });
 
-    const darkTiles = L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    const osmTiles = L.tileLayer(
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>',
-        subdomains: 'abcd',
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
         maxZoom: 19,
       }
     );
 
-    darkTiles.addTo(map);
-    tileLayerRef.current = darkTiles;
+    osmTiles.addTo(map);
+    tileLayerRef.current = osmTiles;
 
     const markersGroup = L.layerGroup().addTo(map);
     markersLayerRef.current = markersGroup;
@@ -107,36 +106,6 @@ export const InteractiveMapPanel: React.FC<InteractiveMapPanelProps> = ({
       tileLayerRef.current = null;
     };
   }, []);
-
-  // Cambiar entre capa oscura astronómica (OSM + Carto Dark Matter) y OpenStreetMap estándar
-  useEffect(() => {
-    const map = mapInstanceRef.current;
-    if (!map) return;
-
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-    }
-
-    const newLayer =
-      tileLayerMode === 'dark'
-        ? L.tileLayer(
-            'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-            {
-              attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; CARTO',
-              subdomains: 'abcd',
-              maxZoom: 19,
-            }
-          )
-        : L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution:
-              '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-            maxZoom: 19,
-          });
-
-    newLayer.addTo(map);
-    tileLayerRef.current = newLayer;
-  }, [tileLayerMode]);
 
   // Renderizar y sincronizar los marcadores con latitude y longitude de cada centro científico
   useEffect(() => {
@@ -258,7 +227,9 @@ export const InteractiveMapPanel: React.FC<InteractiveMapPanelProps> = ({
       <div className="w-full h-[430px] relative bg-[#07090E]">
         <div
           ref={mapContainerRef}
-          className="w-full h-full z-10"
+          className={`w-full h-full z-10 ${
+            tileLayerMode === 'dark' ? 'leaflet-astronomical-dark' : ''
+          }`}
           aria-label="Lienzo cartográfico interactivo Leaflet OpenStreetMap"
         />
 

@@ -621,17 +621,45 @@ ${catalogContext}
         ? `Historial reciente de la conversación:\n${conversationHistory}\n\nNueva consulta del usuario:\n${message.trim()}`
         : message.trim();
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: fullPrompt,
-        config: {
-          systemInstruction,
-        },
-      });
+      const candidateModels = [
+        'gemini-2.5-flash',
+        'gemini-4-hydrogen',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ];
 
-      const replyText =
-        response.text?.trim() ||
-        'No se recibió texto en la respuesta del modelo Gemini.';
+      let replyText = '';
+      let lastModelError: Error | null = null;
+
+      for (const modelName of candidateModels) {
+        try {
+          const response = await ai.models.generateContent({
+            model: modelName,
+            contents: fullPrompt,
+            config: {
+              systemInstruction,
+            },
+          });
+
+          if (response.text?.trim()) {
+            replyText = response.text.trim();
+            break;
+          }
+        } catch (modelErr) {
+          lastModelError =
+            modelErr instanceof Error ? modelErr : new Error(String(modelErr));
+          console.warn(
+            `[Gemini Assistant] Modelo ${modelName} no disponible temporalmente (${lastModelError.message}). Probando respaldo...`
+          );
+        }
+      }
+
+      if (!replyText) {
+        throw (
+          lastModelError ||
+          new Error('No se recibió texto en la respuesta del modelo Gemini.')
+        );
+      }
 
       res.json({
         reply: replyText,
